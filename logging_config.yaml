@@ -1,0 +1,46 @@
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  simple:
+    format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    datefmt: '%Y-%m-%d %H:%M:%S'
+
+  detailed:
+    format: '%(asctime)s - %(name)s - %(levelname)s - [%(filename)s:%(lineno)d] - %(funcName)s() - %(message)s'
+    datefmt: '%Y-%m-%d %H:%M:%S'
+
+  json:
+    class: pythonjsonlogger.jsonlogger.JsonFormatter
+    format: '%(asctime)s %(name)s %(levelname)s %(message)s'
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: WARNING
+    formatter: simple
+    stream: ext://sys.stdout
+
+  pipe:
+    class: logging.handlers.WatchedFileHandler
+    level: DEBUG
+    formatter: detailed
+    filename: /tmp/pairs.logpipe
+    encoding: utf8
+
+  llm_file:
+    class: logging.FileHandler
+    level: DEBUG
+    formatter: detailed
+    filename: logs/llm.log
+    encoding: utf8
+
+root:
+  level: DEBUG
+  handlers: [console, pipe]
+
+loggers:
+  llm:
+    level: DEBUG
+    handlers: [llm_file]
+    propagate: true

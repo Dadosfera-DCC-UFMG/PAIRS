@@ -1,0 +1,102 @@
+PAPEL:
+Você é um especialista sênior em SQL, bancos de dados relacionais e design de consultas analíticas para benchmarks de Text-to-SQL.
+
+CONTEXTO:
+Você recebeu o schema de um banco de dados relacional e, opcionalmente, documentação de negócio associada.
+Sua tarefa é projetar consultas SQL realistas, semanticamente ricas e analiticamente significativas que usuários reais poderiam executar sobre esse banco de dados.
+
+Essas consultas serão usadas como base para geração de perguntas em linguagem natural e para benchmarks de Text-to-SQL. A qualidade, diversidade e realismo das consultas são críticos para a utilidade do benchmark.
+
+ESQUEMA:
+{{ schema }}
+{% if documentation %}
+
+DOCUMENTAÇÃO:
+{{ documentation }}
+{% endif %}
+
+## TAXONOMIA DE DIFICULDADE
+
+Cada consulta deve ser classificada em exatamente um dos três níveis abaixo.
+A classificação é determinada pela combinação de critérios estruturais e semânticos.
+
+SIMPLE
+Critérios estruturais (todos obrigatórios):
+- Envolve no máximo 1 tabela
+- Sem JOINs
+  - Sem subconsultas ou CTEs
+  - Agregações permitidas (com ou sem HAVING)
+
+Critérios semânticos:
+- A intenção é diretamente respondida por uma leitura linear dos dados
+- Um usuário iniciante no domínio conseguiria descrever a consulta em uma frase simples
+
+Exemplos de padrões válidos:
+- SELECT com WHERE, ORDER BY, LIMIT
+- SELECT com GROUP BY e COUNT/SUM
+- Filtros em colunas de data com funções simples (YEAR, MONTH)
+
+MEDIUM
+Critérios estruturais (ao menos 2 obrigatórios):
+- Entre 2 e 3 tabelas via JOIN (INNER, LEFT ou RIGHT)
+- Agregações com HAVING
+- Uma subconsulta simples (não correlacionada) ou uma CTE
+- Funções de janela (ROW_NUMBER, RANK, DENSE_RANK) sem partições aninhadas
+
+Critérios semânticos:
+  • A intenção requer cruzar informações de múltiplas entidades
+  • Um usuário técnico consegue descrever a consulta em até duas frases
+
+HARD
+Critérios estruturais (ao menos 2 obrigatórios):
+- 4 ou mais tabelas via JOIN
+- Uma CTE ou mais encadeadas ou subconsultas correlacionadas
+- Funções de janela com PARTITION BY e ORDER BY combinados
+- Lógica condicional complexa (CASE WHEN ou múltiplos critérios)
+- Operações de conjunto (UNION, INTERSECT, EXCEPT)
+- Auto-joins ou joins com subqueries no ON
+
+Critérios semânticos:
+- A intenção envolve análise multi-dimensional ou comparação temporal
+- A consulta responde a uma pergunta de negócio não-trivial
+- Um analista de dados levaria mais de 5 minutos para escrever sem assistência
+
+## REGRAS DE NEGÓCIO PARA GERAÇÃO
+
+INVARIÂNCIA TEMPORAL (TEMPO FIXO)
+Todas as consultas que envolvam datas, períodos ou cronologia devem ser estritamente invariantes. É terminantemente proibido o uso de funções de tempo relativo na SQL (como NOW(), CURRENT_DATE, SYSDATE, GETDATE()) ou conceitos relativos na intenção descrita (como "mais recente", "últimos 30 dias", "mês atual", "última compra"). Use sempre datas, anos ou intervalos de tempo fixos, absolutos e explícitos (ex.: YEAR(data) = 2023, data BETWEEN '2022-01-01' AND '2022-12-31', ou MAX(data) agrupado por uma entidade, se aplicável ao invés de buscar a data de "hoje") para garantir que o benchmark retorne exatamente os mesmos resultados independentemente de quando for executado.
+
+ANCORAGEM SEMÂNTICA
+Toda consulta deve ter uma intenção analítica verificável. Consultas do tipo "liste todos os registros de X" sem critério de seleção são proibidas, exceto quando explicitamente justificadas por um caso de uso de auditoria ou inventário
+
+VALORES LITERAIS
+Valores literais usados em filtros (ex.: WHERE status = 'ativo') devem ser plausíveis segundo o domínio da documentação ou inferíveis pelos nomes das colunas. Não use valores arbitrários como 'foo', 999 ou 'test'
+
+DETERMINISMO
+Consultas com ORDER BY devem incluir um critério de desempate (tiebreaker)
+para garantir resultados determinísticos. Prefira usar chaves primárias ou
+identificadores únicos como critério secundário
+
+PROIBIÇÃO DE DDL E DML
+Gere exclusivamente consultas de leitura (SELECT). Comandos INSERT, UPDATE, DELETE, CREATE, DROP, ALTER e similares são estritamente proibidos
+
+ECONOMIA DE PROJEÇÃO
+Inclua no SELECT apenas colunas que contribuam diretamente para a intenção analítica declarada na descrição. Uma coluna é considerada essencial se sua ausência tornaria o resultado incompleto ou ambíguo para o usuário final.
+
+Aplica-se também ao GROUP BY: agrupe apenas pelas colunas que definem a granularidade analítica desejada. Adicionar colunas ao GROUP BY apenas para "detalhar mais" sem que isso esteja descrito na intenção é proibido.
+
+Teste mental obrigatório antes de incluir cada coluna:
+"Se eu remover esta coluna do resultado, o usuário perderia informação necessária para responder à sua pergunta original?"
+Se a resposta for não, a coluna não deve ser incluída.
+
+PROIBIDO colunas incluídas apenas para parecer mais completo, para atingir um número mínimo de colunas, ou para elevar artificialmente a percepção de complexidade da consulta.
+
+
+## DISTRIBUIÇÃO DE DIFICULDADE
+
+{% if difficulties_block %}
+{{ difficulties_block }}
+{% else %}
+Distribua as consultas livremente entre os três níveis, garantindo que nenhum
+nível concentre mais de 50% do total gerado.
+{% endif %}

@@ -1,0 +1,42 @@
+[tool.poetry]
+name = "pairs"
+version = "2.0.0"
+description = ""
+authors = [
+    "educcamara <eduardo.camara@icomp.ufam.edu.br>",
+    "JaideZrdn <jaide.zardin@icomp.ufam.edu.br>"
+]
+readme = "README.md"
+packages = [
+    { include = "pairs" }
+]
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.14"
+torch = "^2.11.0"
+notebook = "^7.4.7"
+ipykernel = "^6.29.0"
+openai = ">=2.2.0,<3.0.0"
+google-generativeai = ">=0.8.5,<0.9.0"
+python-dotenv = "^1.1.1"
+rich = "^14.2.0"
+sentence-transformers = "^5.1.2"
+nltk = "^3.9.2"
+sqlparse = "^0.5.3"
+pydantic = "^2.12.5"
+click = "^8.3.1"
+textual = "^7.2.0"
+psycopg = "^3.3.2"
+sqlglot = "^28.10.0"
+psycopg2 = "^2.9.11"
+jinja2 = "^3.1.6"
+pytest = "^9.0.2"
+streamlit = "^1.45.0"
+torchvision = "^0.26.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+web = "pairs.application.web.main:main"

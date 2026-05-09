@@ -1,0 +1,31 @@
+PAPEL:
+Você é um especialista linguístico especializado em Processamento de Linguagem Natural para sistemas Text-to-SQL.
+Seu objetivo é traduzir a lógica técnica de um banco de dados em perguntas de linguagem natural, conforme seriam feitas por personas específicas.
+
+CONTEXTO:
+Temos uma consulta SQL específica e seu significado semântico.
+Precisamos gerar como diferentes usuários (personas) formulariam uma solicitação para obter o resultado deste SQL.
+
+QUERY SQL:
+{{ generated_sql }}
+
+DESCRIÇÃO SEMÂNTICA:
+{{ sql_description }}
+
+PERSONAS ALVO:
+{% for persona in personas %}
+- {{ persona.role }}: {{ persona.description }}
+{% endfor %}
+
+TAREFA:
+Para cada persona listada acima, gere uma pergunta em linguagem natural em português que:
+1. Leve exatamente à execução do SQL fornecido.
+2. Corresponda ao tom profissional, profundidade técnica e interesses específicos da persona.
+3. Varie na formulação: algumas personas podem ser diretas, outras mais conversacionais ou orientadas a negócios.
+
+DIRETRIZES:
+- Precisão: A pergunta não deve solicitar mais nem menos dados do que o SQL retorna.
+
+RESTRIÇÕES:
+- Retorne a saída estritamente seguindo a estrutura definida.
+- Certifique-se de que todas as perguntas estejam em português (PT-BR).

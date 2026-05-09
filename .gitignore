@@ -1,0 +1,10 @@
+.env
+tmp/
+.idea/
+.venv/
+__pycache__/
+dist/
+logs/
+**/*.log
+
+.claude

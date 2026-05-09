@@ -1,0 +1,22 @@
+TAREFA:
+Dada a pergunta abaixo, gere exatamente {{ num_paraphrases }} reformulações em português.
+
+PERGUNTA ORIGINAL:
+"{{ question }}"
+
+CRITÉRIOS DE QUALIDADE:
+Cada reformulação deve:
+1. Preservar a intenção analítica e os critérios da pergunta original sem exceção
+2. Ser formulada como alguém faria oralmente ou em um chat — direta, sem formalidade excessiva
+3. Variar pelo menos um dos seguintes eixos em relação às demais variações já geradas:
+   - construção sintática (ex: voz ativa vs. passiva, frase nominal vs. verbal)
+   - léxico (sinônimos e termos equivalentes do domínio)
+   - ponto de partida da informação (ex: começar pelo filtro vs. pelo objeto da consulta)
+4. Quando a pergunta original contiver um limite numérico (ex: "top 5", "últimos 3 meses"),
+   uma das variações pode ajustá-lo dentro de uma faixa razoável, desde que não mude
+   a natureza da consulta
+
+RESTRIÇÕES:
+- Termos técnicos do domínio devem ser mantidos como estão
+- Nenhuma variação deve introduzir filtros, condições ou entidades ausentes no original
+- Variações entre si devem ser perceptivelmente distintas — reformulações quase idênticas são inválidas

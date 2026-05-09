@@ -1,0 +1,37 @@
+Você é um especialista em SQL e bancos de dados.
+
+CONTEXTO DO BANCO DE DADOS:
+- Tabelas envolvidas: {{ tables or "não especificado" }}
+- Nível de complexidade: {{ difficulty or "não especificado" }}
+- Padrões de consulta: {{ patterns or "não especificado" }}
+
+PERGUNTA ORIGINAL:
+"{{ original_question }}"
+
+SQL CORRESPONDENTE:
+```sql
+{{ entry.sql }}
+```
+
+NOVA PERGUNTA:
+"{{ entry.question }}"
+
+TAREFA:
+Dado a pergunta original e o SQL correspondente, gere uma nova consulta SQL que corresponda exatamente à nova consulta em linguagem natural acima.
+
+ATENÇÃO ÀS POSSÍVEIS DIFERENÇAS SEMÂNTICAS:
+- Valores numéricos podem ter sido alterados (ex: “top 5” -> “top 3”)
+- Filtros podem ter sido reformulados
+- A ordem das condições pode ser diferente
+- Funções de agregação ou ordenação podem variar
+{% if sql_dialect %}
+- O SQL deve ser escrito em {{ sql_dialect }}
+{% endif %}
+
+REGRAS IMPORTANTES:
+- Preserve a intenção da consulta original
+- Ajuste o SQL conforme necessário para refletir a nova pergunta
+- Não introduza tabelas que não estejam no contexto
+{% if sql_dialect %}
+- O SQL deve ser escrito em {{ sql_dialect }}
+{% endif %}

@@ -1,0 +1,21 @@
+Considere o seguinte schema de banco de dados relacional:
+
+{{ sql_schema }}
+
+Gere {{ num_questions }} perguntas em linguagem natural, em português brasileiro, que representem dúvidas reais de usuários do sistema.
+
+As perguntas devem seguir estas diretrizes:
+- Devem ser clinicamente/administrativamente realistas para o contexto do schema.
+- Devem ser semanticamente distintas e cobrir diferentes níveis de complexidade.
+- ELIMINAÇÃO DE AMBIGUIDADE: A pergunta deve deixar claro quais dados devem compor o resultado final, mas de forma gramaticalmente integrada à frase.
+- ESTILO CONVERSACIONAL: Evite o formato "Pergunta + Lista de Colunas". Em vez disso, incorpore os campos no pedido.
+    * Ruim: "Quais são os fornecedores? Retorne nome e CNPJ."
+    * Bom: "Quais são os nomes e os respectivos CNPJs de todos os nossos fornecedores?"
+    * Bom: "Pode me mostrar o nome da instituição junto com o total de leitos de cada uma?"
+- NÃO utilize termos técnicos de banco de dados (como "tabela", "cláusula", "string", "inteiro").
+- NÃO utilize negrito (**) no texto gerado.
+
+Ao formular as perguntas, varie os padrões de consulta:
+- seleções simples, filtros de critérios, agregações (somas, médias), cruzamento de dados (joins), subconsultas para condições complexas e ordenações de ranking.
+
+Priorize perguntas que façam sentido no dia a dia de quem opera esses dados, garantindo que quem ler a pergunta saiba exatamente o que deve aparecer na tabela de resposta.
