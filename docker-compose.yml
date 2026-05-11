@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16.8-bookworm
+    container_name: pairs-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pairs}
+      POSTGRES_USER: ${POSTGRES_USER:-pairs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pairs}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pairs} -d ${POSTGRES_DB:-pairs}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pairs-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      PAIRS_DB_HOST: ${PAIRS_DB_HOST:-postgres}
+      PAIRS_DB_PORT: ${PAIRS_DB_PORT:-5432}
+      PAIRS_DB_NAME: ${PAIRS_DB_NAME:-pairs}
+      PAIRS_DB_USER: ${PAIRS_DB_USER:-pairs}
+      PAIRS_DB_PASSWORD: ${PAIRS_DB_PASSWORD:-pairs}
+      PAIRS_OUTPUT_DIR: ${PAIRS_OUTPUT_DIR:-/app/output}
+    ports:
+      - "${APP_PORT:-8501}:8501"
+    volumes:
+      - ./output:/app/output
+
+volumes:
+  postgres_data:
