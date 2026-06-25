@@ -33,6 +33,33 @@ O projeto expõe o script `web` no Poetry, que inicia o Streamlit:
 poetry run web
 ```
 
+## Executando com Docker Compose
+
+O repositório inclui um ambiente local estável com aplicação + PostgreSQL via Docker Compose.
+
+1. Ajuste as variáveis desejadas em `.env` usando `.env.example` como referência, principalmente `OPENAI_API_KEY`.
+2. Suba os containers:
+
+```bash
+docker compose up --build
+```
+
+3. Acesse a interface em `http://localhost:8501`.
+4. Na etapa de conexão, os campos já serão preenchidos com os defaults do Compose:
+   - Host: `postgres`
+   - Porta: `5432`
+   - Banco: `pairs`
+   - Usuário: `pairs`
+   - Senha: `pairs`
+
+Os arquivos gerados pela aplicação serão persistidos no diretório local `output/`.
+
+Para encerrar:
+
+```bash
+docker compose down
+```
+
 ## Fluxo da interface (5 etapas)
 
 Ao executar a aplicação e acessar a interface Web no navegador, o sistema organiza a geração do benchmark em um fluxo guiado com cinco etapas sequenciais:
@@ -40,6 +67,17 @@ Ao executar a aplicação e acessar a interface Web no navegador, o sistema orga
 ### 1) Carregamento e conexão
 
 O usuário informa o **Dataset ID**, faz upload dos arquivos de **schema SQL (DDL)** e **documentação** do banco, define o **diretório de saída** e configura a conexão com o **PostgreSQL**.
+
+### Exemplo de insumos para upload
+
+O repositório inclui um exemplo completo no domínio de healthcare para servir de referência na etapa de carregamento:
+
+- DDL: [docs/examples/healthcare/ddl.sql](docs/examples/healthcare/ddl.sql)
+- Seed: [docs/examples/healthcare/seed.sql](docs/examples/healthcare/seed.sql)
+- Documentação de domínio: [docs/examples/healthcare/documentacao_exemplo.md](docs/examples/healthcare/documentacao_exemplo.md)
+- Índice da pasta `docs`: [docs/README.md](docs/README.md)
+
+Esses arquivos podem ser usados como base para montar datasets de teste e entender o nível de detalhe esperado para o schema, para a massa de dados e para a documentação funcional.
 
 ### 2) Geração e validação automática de SQLs
 
@@ -67,4 +105,3 @@ No diretório definido em **Diretório de Saída**:
 ## Scripts Poetry disponíveis
 Definidos em `pyproject.toml`:
 - `poetry run web` -> interface web (Streamlit)
-
