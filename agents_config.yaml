@@ -1,0 +1,93 @@
+# Default agent catalog for the LLM layer
+#
+# Example: stronger model for SQL generation
+# and repair, a local model for paraphrasing, everything else on the
+# default profile:
+#
+#   model_profiles:
+#     default:
+#       provider: openai
+#       model: gpt-5-mini
+#       temperature: 0.8
+#       timeout_seconds: 300
+#     sql_strong:
+#       provider: openai
+#       model: gpt-5
+#       temperature: 0.1
+#       timeout_seconds: 300
+#       credential_ref: openai_default
+#     paraphrase_local:
+#       provider: ollama
+#       model: llama3.1
+#       temperature: 0.9
+#       base_url: http://localhost:11434
+#
+#   agents:
+#     sql_designer_strong:
+#       role: sql_designer
+#       model_profile: sql_strong
+#       max_attempts: 2
+#     sql_repairer_strong:
+#       role: sql_repairer
+#       model_profile: sql_strong
+#       max_attempts: 3
+#     paraphraser_local:
+#       role: paraphraser
+#       model_profile: paraphrase_local
+#     # ... one agent per remaining role, each on model_profile: default
+#
+#   routing:
+#     static_assignments:
+#       sql_designer: sql_designer_strong
+#       sql_repairer: sql_repairer_strong
+#       paraphraser: paraphraser_local
+#       # ... one entry per remaining role, pointing at its default agent
+
+default_model_profile: default
+
+model_profiles:
+  default:
+    provider: groq
+    model: openai/gpt-oss-20b
+    temperature: 0.8
+    timeout_seconds: 300
+    base_url: null
+    credential_ref: groq_default
+
+agents:
+  sql_designer_default:
+    role: sql_designer
+    model_profile: default
+  persona_writer_default:
+    role: persona_writer
+    model_profile: default
+  paraphraser_default:
+    role: paraphraser
+    model_profile: default
+  sql_aligner_default:
+    role: sql_aligner
+    model_profile: default
+  sql_repairer_default:
+    role: sql_repairer
+    model_profile: default
+  question_designer_default:
+    role: question_designer
+    model_profile: default
+  question_to_sql_default:
+    role: question_to_sql
+    model_profile: default
+
+routing:
+  static_assignments:
+    sql_designer: sql_designer_default
+    persona_writer: persona_writer_default
+    paraphraser: paraphraser_default
+    sql_aligner: sql_aligner_default
+    sql_repairer: sql_repairer_default
+    question_designer: question_designer_default
+    question_to_sql: question_to_sql_default
+
+# Filesystem path to the prompt templates directory (locale/name.jinja2)
+prompts:
+  prompts_dir: prompts
+  locale: pt_BR

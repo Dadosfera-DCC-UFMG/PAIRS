@@ -1,0 +1,689 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* `dark:` utilities must follow the same rule as the tokens below: the OS
+   preference, unless an explicit data-theme overrides it. Tailwind's default
+   dark variant only looks at prefers-color-scheme, so the manual toggle used
+   to flip the tokens while leaving every `dark:` class behind. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where(:root[data-theme="dark"], :root[data-theme="dark"] *) {
+    @slot;
+  }
+}
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink-900: #0b0e27;
+  --color-brand-indigo: #1a00a9;
+  --color-brand-blue: #28638f;
+  --color-brand-cyan: #087f8c;
+  --color-cta: light-dark(#0f766e, #0f8f83);
+  --color-cta-hover: light-dark(#0b655f, #12a193);
+  --color-surface-0: #f4f4f2;
+  --color-surface-1: #ffffff;
+
+  /* Feedback colours. Kept as theme tokens so `text-danger` / `bg-warning-soft`
+     exist as utilities alongside the `var(--danger)` form. */
+  --color-danger: light-dark(#b91c1c, #f87171);
+  --color-danger-soft: light-dark(#fef2f2, #2b1a1a);
+  --color-success: light-dark(#047857, #34d399);
+  --color-success-soft: light-dark(#ecfdf5, #13271f);
+  --color-warning: light-dark(#b45309, #fbbf24);
+  --color-warning-soft: light-dark(#fffbeb, #2a2114);
+
+  /* One radius scale. Before this, components picked arbitrary values
+     (rounded-[7px] … rounded-[14px]) and drifted apart. */
+  --radius-xs: 7px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  /* A slower, critically damped spring. The first version covered 38% of its
+     distance in 46ms, which made the rail feel like it snapped open. This
+     curve preserves the spring-shaped settle without overshoot or bounce. */
+  --ease-spring: linear(
+    0,
+    0.025 2.8%,
+    0.105 7.7%,
+    0.27 14.7%,
+    0.48 23%,
+    0.655 32%,
+    0.79 42%,
+    0.88 52%,
+    0.94 63%,
+    0.975 74%,
+    0.992 86%,
+    1
+  );
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-pop-in: pop-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  --animate-caret: caret 1s step-end infinite;
+  --animate-indicator-fill: indicator-fill var(--indicator-duration, 5s) linear forwards;
+}
+
+/* Every theme-dependent value lives here once. `light-dark()` resolves against
+   the computed `color-scheme`, so the data-theme attributes below are the only
+   switch — no duplicated dark-mode block to keep in sync. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(var(--color-surface-0), #171817);
+  --panel: light-dark(var(--color-surface-1), #202120);
+  --text: light-dark(var(--color-ink-900), #f1f2ef);
+  --text-muted: light-dark(#62656f, #a8aaa5);
+  --border: light-dark(#dedfdd, #393b38);
+  --subtle: light-dark(#ececea, #2a2c29);
+  --editor: light-dark(#f7f7f5, #1b1c1b);
+  --focus-ring: var(--color-brand-blue);
+
+  /* The pipeline's five accents, indigo → cyan, shared by the landing page and
+     the in-app rail. The brand hexes were authored against a white page and
+     collapse on the dark background (indigo reached 1.37:1 against --bg), so
+     the dark side lifts lightness and chroma while holding the hue. Every
+     entry now clears 4.5:1 against both --bg and --panel in both themes.
+     Text painted *on* one of these must use var(--bg), not white: at these
+     dark-mode lightnesses white drops to 1.9:1. */
+  --step-1: light-dark(#1a00a9, #8b7bff);
+  --step-2: light-dark(#5a3fc7, #a08cff);
+  --step-3: light-dark(#28638f, #5eb0ea);
+  --step-4: light-dark(#0a6ea3, #38bdf8);
+  --step-5: light-dark(#067782, #2dd4bf);
+
+  --danger: var(--color-danger);
+  --danger-soft: var(--color-danger-soft);
+  --success: var(--color-success);
+  --success-soft: var(--color-success-soft);
+  --warning: var(--color-warning);
+  --warning-soft: var(--color-warning-soft);
+
+  --duration-fast: 120ms;
+  --duration-base: 160ms;
+  --duration-slow: 260ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  transition:
+    border-color var(--duration-base) ease,
+    background-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease,
+    color var(--duration-base) ease,
+    opacity var(--duration-base) ease;
+}
+
+/* Subtle scrollbar matching the theme instead of the browser default —
+   thin, quiet, only darkens on hover. Firefox via scrollbar-width/-color,
+   everything else via the ::-webkit-scrollbar pseudo-elements. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+/* Expand/collapse panels (PersonaManager, DifficultyPicker's criteria):
+   animating grid-template-rows between 0fr/1fr lets height transition
+   smoothly without measuring pixels in JS. The bouncy cubic-bezier gives a
+   slight overshoot on open, snappier close. Content must always be in the
+   DOM (no conditional render) for this to animate at all.
+
+   Never put a border directly on .disclosure-inner: at 0fr the row's
+   height collapses to 0px, but a border is painted at the box's own edges
+   regardless of its height, so top+bottom borders would still render as a
+   visible 1-2px line even fully "collapsed". Put borders on a normal child
+   inside .disclosure-inner instead — that one actually gets clipped to
+   nothing by the parent's overflow:hidden. */
+.disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-out-expo);
+}
+.disclosure[data-open="true"] {
+  grid-template-rows: 1fr;
+  transition-duration: 300ms;
+}
+.disclosure > .disclosure-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Range thumb (ui/Slider). The track fill is an inline gradient on the input
+   itself; only the thumb needs vendor pseudo-elements, which Tailwind can't
+   reach. The two rules must stay separate — browsers drop the whole selector
+   list if one of the pseudo-elements is unknown to them. */
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 2px solid var(--color-cta);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) ease;
+}
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 2px solid var(--color-cta);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) ease;
+}
+.slider:hover::-webkit-slider-thumb,
+.slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.slider:hover::-moz-range-thumb,
+.slider:focus-visible::-moz-range-thumb {
+  transform: scale(1.15);
+}
+.slider:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+.slider:active::-moz-range-thumb {
+  transform: scale(1.25);
+}
+/* Firefox paints its own track over the gradient background otherwise. */
+.slider::-moz-range-track {
+  background: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+code,
+pre,
+textarea.font-mono {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Landing-page scroll reveals. The element starts shifted and transparent and
+   is transitioned in once an IntersectionObserver sets data-visible (see
+   lib/useInView.ts). Transition — not animation — so the global
+   prefers-reduced-motion rule below, which only collapses durations, still
+   leaves the element in its *final* state rather than stuck at opacity 0.
+   --reveal-delay is set inline per item to stagger a group. */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 520ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Anchors sit under the sticky landing nav; without this the heading lands
+   behind it after a jump. */
+.landing-anchor {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Pipeline rail ---------------------------------------------------------
+   A running generation job makes its stage own the rail's flexible middle.
+   The same DOM stays mounted while labels collapse and sibling stages settle
+   toward the edges, so the movement reads as continuity rather than a swap. */
+.pipeline-rail {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem 0.35rem;
+}
+
+.pipeline-stage {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  transition: flex-grow 720ms var(--ease-spring);
+}
+
+.pipeline-stage-control {
+  display: flex;
+  min-height: 2.25rem;
+  flex: none;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+  border-radius: var(--radius-xs);
+  padding: 0.25rem 0.2rem;
+  transition:
+    gap 620ms var(--ease-spring),
+    padding-inline 620ms var(--ease-spring),
+    background-color var(--duration-base) ease;
+}
+
+a.pipeline-stage-control:hover {
+  background: color-mix(in srgb, var(--color-brand-blue) 8%, transparent);
+}
+
+.pipeline-stage-dot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  transition:
+    color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 300ms var(--ease-out-expo),
+    transform 720ms var(--ease-spring);
+}
+
+.pipeline-stage-label {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateX(-0.25rem);
+  white-space: nowrap;
+  transition:
+    max-width 600ms var(--ease-spring),
+    opacity 220ms ease,
+    transform 600ms var(--ease-spring);
+}
+
+.pipeline-stage[data-page-stage='true'] .pipeline-stage-control {
+  gap: 0.375rem;
+}
+
+.pipeline-stage[data-page-stage='true'] .pipeline-stage-label {
+  max-width: 11rem;
+  color: var(--text);
+  opacity: 1;
+  transform: none;
+}
+
+.pipeline-connector {
+  position: relative;
+  width: 1rem;
+  height: 0.125rem;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 2px;
+  transform-origin: left center;
+  transition:
+    width 720ms var(--ease-spring),
+    flex-grow 720ms var(--ease-spring),
+    margin 720ms var(--ease-spring),
+    height 260ms ease,
+    opacity 260ms ease,
+    background-color 260ms ease;
+}
+
+.pipeline-page-marker {
+  position: absolute;
+  left: 50%;
+  bottom: -0.3rem;
+  width: 0.65rem;
+  height: 0.125rem;
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+.pipeline-stage-dot[data-job-phase='running']::after {
+  content: '';
+  position: absolute;
+  inset: -0.28rem;
+  z-index: -1;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+  animation: pipeline-job-breathe 2.8s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.pipeline-rail[data-job-active='true'] .pipeline-stage[data-job-stage='true'] {
+  flex-grow: 1;
+}
+
+.pipeline-rail[data-job-active='true'] .pipeline-stage-control {
+  gap: 0;
+  padding-inline: 0.12rem;
+}
+
+.pipeline-rail[data-job-active='true'] .pipeline-stage-label {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-0.25rem);
+}
+
+.pipeline-rail[data-job-active='true'] .pipeline-connector:not([data-job-track='true']) {
+  width: 0.45rem;
+}
+
+.pipeline-connector[data-job-track='true'] {
+  width: auto;
+  min-width: 3.5rem;
+  height: 0.25rem;
+  flex: 1 1 auto;
+  margin-inline: 0.35rem 0.4rem;
+}
+
+.pipeline-job-fill,
+.pipeline-job-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.pipeline-job-fill {
+  transform-origin: left center;
+  /* Polling arrives every 1.5s. Spending most of that interval interpolating
+     between real values reads as continuous progress instead of a staircase. */
+  transition: transform 1100ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.pipeline-job-fill[data-moving='true']::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 0.75rem;
+  border-radius: inherit;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, white 72%, currentColor));
+  filter: blur(0.6px);
+  opacity: 0.8;
+}
+
+.pipeline-job-sweep {
+  width: 34%;
+  animation: job-indeterminate 1.15s ease-in-out infinite;
+}
+
+.pipeline-job-caption {
+  position: absolute;
+  top: 1.72rem;
+  right: 0.4rem;
+  left: 2rem;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: pipeline-caption-in 520ms var(--ease-out-expo);
+}
+
+.pipeline-job-caption[data-phase='success'] {
+  color: var(--success);
+}
+
+.pipeline-job-caption[data-phase='failure'] {
+  color: var(--danger);
+}
+
+.pipeline-stage-dot[data-job-phase='success'] svg {
+  animation: pipeline-job-confirm 360ms var(--ease-out-expo);
+}
+
+@media (pointer: coarse) {
+  .pipeline-stage-control {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 640px) {
+  .pipeline-connector {
+    width: 1.5rem;
+  }
+
+  .pipeline-job-caption {
+    text-align: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pipeline-stage-control {
+    gap: 0.5rem;
+    padding-inline: 0.375rem;
+  }
+
+  .pipeline-stage-label {
+    max-width: 11rem;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The hero's rotating artifact card cross-fades its content. Keyed remounts
+   would restart layout; swapping the data with this class re-runs the fade. */
+.artifact-swap {
+  animation: artifact-in 420ms var(--ease-out-expo);
+}
+
+@keyframes artifact-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero indicator: fills across the active track over the rotation interval, so
+   the automatic advance is visible before it happens. Paused via
+   animation-play-state when the reader hovers the card. */
+@keyframes indicator-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes job-indeterminate {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(310%);
+  }
+}
+
+@keyframes pipeline-job-breathe {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.32);
+  }
+}
+
+@keyframes pipeline-caption-in {
+  from {
+    clip-path: inset(0 50% 0 50%);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pipeline-job-confirm {
+  from {
+    clip-path: circle(0 at 50% 50%);
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    clip-path: circle(100% at 50% 50%);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Skeletons sweep a highlight across the block instead of pulsing opacity —
+   reads as "loading" rather than "disabled". */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  /* The rules above only collapse timings — an element whose *resting* state
+     is invisible would stay invisible until its observer happened to fire.
+     Scroll reveals therefore opt out entirely and render as plain content. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}

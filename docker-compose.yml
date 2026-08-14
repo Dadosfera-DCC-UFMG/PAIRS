@@ -1,44 +1,60 @@
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
 services:
-  postgres:
-    image: postgres:16.8-bookworm
-    container_name: pairs-postgres
-    restart: unless-stopped
+  db:
+    image: postgres:16-alpine
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-pairs}
-      POSTGRES_USER: ${POSTGRES_USER:-pairs}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pairs}
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      POSTGRES_USER: ${DB_USER:-benchmark}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-benchmark}
+      POSTGRES_DB: ${DB_NAME:-benchmark}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql/data
+      # Seeds the target schema the benchmark is generated against. Only runs
+      # on an empty data volume
+      - ./data/datasus/ddl.sql:/docker-entrypoint-initdb.d/01-datasus.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pairs} -d ${POSTGRES_DB:-pairs}"]
-      interval: 10s
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-benchmark} -d ${DB_NAME:-benchmark}"]
+      interval: 5s
       timeout: 5s
       retries: 10
-      start_period: 10s
-
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: pairs-app
     restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
+
+  api:
+    build:
+      # Root context, not ./backend: the image also needs the deployment
+      # YAMLs and the README that live here.
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      # LLM provider keys and any other local overrides
+      - path: .env
+        required: false
     environment:
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      PAIRS_DB_HOST: ${PAIRS_DB_HOST:-postgres}
-      PAIRS_DB_PORT: ${PAIRS_DB_PORT:-5432}
-      PAIRS_DB_NAME: ${PAIRS_DB_NAME:-pairs}
-      PAIRS_DB_USER: ${PAIRS_DB_USER:-pairs}
-      PAIRS_DB_PASSWORD: ${PAIRS_DB_PASSWORD:-pairs}
-      PAIRS_OUTPUT_DIR: ${PAIRS_OUTPUT_DIR:-/app/output}
-    ports:
-      - "${APP_PORT:-8501}:8501"
-    volumes:
-      - ./output:/app/output
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: ${DB_USER:-benchmark}
+      DB_PASSWORD: ${DB_PASSWORD:-benchmark}
+      DB_NAME: ${DB_NAME:-benchmark}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./PAIRS
+    depends_on:
+      - api
+    restart: unless-stopped
 
 volumes:
-  postgres_data:
+  db-data:

@@ -1,0 +1,36 @@
+# Development overrides, applied automatically by `docker compose up`
+services:
+  db:
+    ports:
+      - "5432:5432"
+
+  api:
+    build:
+      target: development
+    environment:
+      API_RELOAD: "1"
+      BENCHMARK_OUTPUT_DIR: /app/output
+      ALLOWED_ORIGINS: http://localhost:5173
+    volumes:
+      - ./backend/benchmark_generator:/app/benchmark_generator
+      - ./backend/prompts:/app/prompts
+      - ./data:/app/data
+      - ./agents_config.yaml:/app/agents_config.yaml
+      - ./logging_config.yaml:/app/logging_config.yaml
+      - ./output:/app/output
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      target: development
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    volumes:
+      - ./PAIRS:/app
+      # Keeps the image's node_modules; the host directory (built on macOS)
+      # must not shadow the Linux-native install.
+      - /app/node_modules
+    ports:
+      - "5173:5173"
