@@ -1,8 +1,7 @@
-// Mirrors benchmark_generator/domain/run.py, domain/models.py and the
+// Mirrors pairs/domain/run.py, domain/models.py and the
 // request/response shapes documented in docs/openapi.json. Keep these in
-// sync by hand — there's no codegen step (see frontend section of
-// docs/architecture.md for why: the schema is small and stable enough that
-// a generator would add more ceremony than it saves).
+// sync by hand — there's no codegen step: the schema is small and stable
+// enough that a generator would add more ceremony than it saves.
 
 export type RunStage = 'setup' | 'sql_generation' | 'sql_review' | 'questions' | 'paraphrase'
 

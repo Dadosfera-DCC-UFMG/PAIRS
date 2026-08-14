@@ -14,7 +14,7 @@ import pytest
 import psycopg
 from psycopg.pq import TransactionStatus
 
-from benchmark_generator.persistence.db.postgres_connection import (
+from pairs.persistence.db.postgres_connection import (
     PostgresConnection,
     QueryExecutionError,
 )

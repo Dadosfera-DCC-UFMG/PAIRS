@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import pytest
 
-from benchmark_generator.llm.agents.catalog import AgentCatalog
-from benchmark_generator.llm.agents.configuration import AgentConfiguration
-from benchmark_generator.llm.agents.executor import AgentExecutor, RoutedLLMService
-from benchmark_generator.llm.agents.models import AgentProfile, ModelProfile
-from benchmark_generator.llm.agents.roles import AgentRole
-from benchmark_generator.llm.agents.routing.static import StaticAgentRouter
-from benchmark_generator.llm.agents.tracing import (
+from pairs.llm.agents.catalog import AgentCatalog
+from pairs.llm.agents.configuration import AgentConfiguration
+from pairs.llm.agents.executor import AgentExecutor, RoutedLLMService
+from pairs.llm.agents.models import AgentProfile, ModelProfile
+from pairs.llm.agents.roles import AgentRole
+from pairs.llm.agents.routing.static import StaticAgentRouter
+from pairs.llm.agents.tracing import (
     AgentExecutionError,
     AgentTask,
     TaskMetadata,

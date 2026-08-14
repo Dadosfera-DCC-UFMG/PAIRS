@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
-from benchmark_generator.application.api.session_store import session_store
-from benchmark_generator.domain.models import BenchmarkEntry, CurationStatus
+from pairs.application.api.session_store import session_store
+from pairs.domain.models import BenchmarkEntry, CurationStatus
 
 
 def test_export_reflects_persisted_questions(client: TestClient, created_run: dict):

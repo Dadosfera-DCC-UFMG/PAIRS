@@ -1,7 +1,7 @@
 from uuid import uuid4
 
-from benchmark_generator.domain.benchmark_export import build_benchmark_export
-from benchmark_generator.domain.models import BenchmarkEntry, CurationStatus, Persona
+from pairs.domain.benchmark_export import build_benchmark_export
+from pairs.domain.models import BenchmarkEntry, CurationStatus, Persona
 
 
 def _entry(**overrides) -> BenchmarkEntry:

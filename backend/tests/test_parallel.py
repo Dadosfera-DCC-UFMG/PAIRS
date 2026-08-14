@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import threading
 
-from benchmark_generator.util import map_parallel
+from pairs.util import map_parallel
 
 
 def test_preserves_input_order_regardless_of_completion_order():

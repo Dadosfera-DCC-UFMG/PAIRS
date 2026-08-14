@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
-from benchmark_generator.application.api.session_store import session_store
+from pairs.application.api.session_store import session_store
 
 
 def test_create_run_returns_201_and_caches_live_context(client: TestClient, run_payload: dict):

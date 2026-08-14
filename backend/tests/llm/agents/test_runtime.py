@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from benchmark_generator.llm.agents.catalog import AgentCatalog
-from benchmark_generator.llm.agents.configuration import AgentConfiguration
-from benchmark_generator.llm.agents.models import AgentProfile, ModelProfile
-from benchmark_generator.llm.agents.roles import AgentRole
-from benchmark_generator.llm.agents.runtime import AgentRuntime
-from benchmark_generator.llm.providers.openai_service import OpenAIService
+from pairs.llm.agents.catalog import AgentCatalog
+from pairs.llm.agents.configuration import AgentConfiguration
+from pairs.llm.agents.models import AgentProfile, ModelProfile
+from pairs.llm.agents.roles import AgentRole
+from pairs.llm.agents.runtime import AgentRuntime
+from pairs.llm.providers.openai_service import OpenAIService
 
 
 def _two_role_catalog() -> AgentCatalog:
@@ -93,7 +93,7 @@ def test_selection_for_exposes_routing_reason(monkeypatch):
 
 
 def test_routed_service_for_goes_through_the_executor(monkeypatch):
-    import benchmark_generator.llm.agents.client_factory as client_factory_module
+    import pairs.llm.agents.client_factory as client_factory_module
 
     class _FakeService:
         def __init__(self, model: str):
@@ -114,7 +114,7 @@ def test_routed_service_for_goes_through_the_executor(monkeypatch):
 
 
 def test_execute_returns_result_with_trace(monkeypatch):
-    import benchmark_generator.llm.agents.client_factory as client_factory_module
+    import pairs.llm.agents.client_factory as client_factory_module
 
     class _FakeService:
         def generate_response(self, prompt: str) -> str:
@@ -125,7 +125,7 @@ def test_execute_returns_result_with_trace(monkeypatch):
     )
     runtime = AgentRuntime.from_catalog(_two_role_catalog())
 
-    from benchmark_generator.llm.agents.tracing import AgentTask
+    from pairs.llm.agents.tracing import AgentTask
     result = runtime.execute(AgentTask(role=AgentRole.SQL_DESIGNER, prompt="p", response_model=None))
 
     assert result.value == "ok"

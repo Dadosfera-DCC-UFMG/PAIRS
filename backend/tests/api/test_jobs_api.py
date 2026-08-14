@@ -8,9 +8,9 @@ import time
 
 from fastapi.testclient import TestClient
 
-from benchmark_generator.application.api.session_store import session_store
-from benchmark_generator.application.api.jobs import JobPhase, JobStore
-from benchmark_generator.domain.models import BenchmarkEntry, DetailedSQL, InitialSQL, Persona
+from pairs.application.api.session_store import session_store
+from pairs.application.api.jobs import JobPhase, JobStore
+from pairs.domain.models import BenchmarkEntry, DetailedSQL, InitialSQL, Persona
 from tests.conftest import valid_result
 
 

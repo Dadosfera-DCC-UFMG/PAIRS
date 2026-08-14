@@ -51,9 +51,9 @@ COPY agents_config.yaml logging_config.yaml ./
 RUN poetry install --only main
 
 EXPOSE 8000
-CMD ["uvicorn", "benchmark_generator.application.api.app:app", \
+CMD ["uvicorn", "pairs.application.api.app:app", \
      "--host", "0.0.0.0", "--port", "8000", "--reload", \
-     "--reload-dir", "/app/benchmark_generator"]
+     "--reload-dir", "/app/pairs"]
 
 # ---------------------------------------------------------------------------
 # Production: source baked into the image, no reloader, non-root user.
@@ -72,5 +72,5 @@ USER appuser
 ENV BENCHMARK_OUTPUT_DIR=/app/output
 
 EXPOSE 8000
-CMD ["uvicorn", "benchmark_generator.application.api.app:app", \
+CMD ["uvicorn", "pairs.application.api.app:app", \
      "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

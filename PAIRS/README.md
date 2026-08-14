@@ -1,7 +1,7 @@
 # PAIRS — React frontend
 
 A second, independent HTTP client for the PAIRS API (the Streamlit app in
-`backend/benchmark_generator/application/web` is the other one — both talk to
+`backend/pairs/application/web` is the other one — both talk to
 the same FastAPI backend over REST, neither depends on the other).
 
 ## Run it
@@ -14,7 +14,7 @@ npm run dev             # http://localhost:5173
 
 The API must be running separately (`poetry run api` from `backend/`) and
 must allow this origin — see `ALLOWED_ORIGINS` in
-`backend/benchmark_generator/application/api/app.py` (defaults to
+`backend/pairs/application/api/app.py` (defaults to
 `http://localhost:5173`, matching Vite's default port).
 
 ## Structure

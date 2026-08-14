@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 import yaml
 
-from benchmark_generator.llm.agents.catalog import AgentCatalog
-from benchmark_generator.llm.agents.configuration import AgentConfiguration
-from benchmark_generator.llm.agents.roles import AgentRole
+from pairs.llm.agents.catalog import AgentCatalog
+from pairs.llm.agents.configuration import AgentConfiguration
+from pairs.llm.agents.roles import AgentRole
 
 _OVERRIDE_YAML = """
 default_model_profile: strong
@@ -98,7 +98,7 @@ def test_from_mapping_rejects_unknown_role():
 
 
 def test_default_config_file_exists_at_project_root():
-    from benchmark_generator.llm.agents.configuration import _default_config_path
+    from pairs.llm.agents.configuration import _default_config_path
     path = _default_config_path()
     assert path.exists()
     assert path.name == "agents_config.yaml"

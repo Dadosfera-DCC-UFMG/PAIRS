@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock
 
-from benchmark_generator.application.shared.state import AppState
-from benchmark_generator.application.web import web_app
+from pairs.application.shared.state import AppState
+from pairs.application.web import web_app
 
 
 def test_does_not_sync_while_not_yet_connected(monkeypatch):

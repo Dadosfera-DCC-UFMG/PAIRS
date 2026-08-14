@@ -3,12 +3,12 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-import benchmark_generator.application.api.dependencies as api_deps
-import benchmark_generator.service.pipeline_service as pipeline_service_module
-from benchmark_generator.application.api.app import app
-from benchmark_generator.application.api.jobs import job_store
-from benchmark_generator.application.api.session_store import session_store
-from benchmark_generator.service import PipelineService
+import pairs.application.api.dependencies as api_deps
+import pairs.service.pipeline_service as pipeline_service_module
+from pairs.application.api.app import app
+from pairs.application.api.jobs import job_store
+from pairs.application.api.session_store import session_store
+from pairs.service import PipelineService
 from tests.conftest import FakeConnection
 
 

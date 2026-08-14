@@ -16,9 +16,9 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock
 
-from benchmark_generator.application.shared.state import AppState
-from benchmark_generator.application.web.api_client import APIError
-from benchmark_generator.application.web.steps import step1
+from pairs.application.shared.state import AppState
+from pairs.application.web.api_client import APIError
+from pairs.application.web.steps import step1
 
 
 def test_stale_run_id_clears_localstorage_and_url_and_toasts_without_rerun(monkeypatch):

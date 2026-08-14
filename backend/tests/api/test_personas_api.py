@@ -34,8 +34,8 @@ def test_personas_available_to_question_generation_job_without_explicit_list(
     client: TestClient, created_run: dict
 ):
     import time
-    from benchmark_generator.application.api.session_store import session_store
-    from benchmark_generator.domain.models import DetailedSQL
+    from pairs.application.api.session_store import session_store
+    from pairs.domain.models import DetailedSQL
 
     run_id = created_run["id"]
     client.put(f"/runs/{run_id}/personas", json={"personas": [{"role": "Analyst", "description": "d"}]})
@@ -45,7 +45,7 @@ def test_personas_available_to_question_generation_job_without_explicit_list(
         tables=[], query_patterns=[],
     ))
     ctx.manager._question_by_persona_generator.generate = lambda generated_sql, personas: [
-        __import__("benchmark_generator.domain.models", fromlist=["BenchmarkEntry"]).BenchmarkEntry(
+        __import__("pairs.domain.models", fromlist=["BenchmarkEntry"]).BenchmarkEntry(
             dataset_id="ds1", question="q?", difficulty="simple",
             query_patterns=[], tables=[], sql="SELECT 1", persona=personas[0],
         )

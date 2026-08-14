@@ -4,7 +4,7 @@ from copy import deepcopy
 
 from fastapi.testclient import TestClient
 
-from benchmark_generator.application.api.jobs import Job, JobStatus, job_store
+from pairs.application.api.jobs import Job, JobStatus, job_store
 
 
 def test_bootstraps_default_configuration(client: TestClient):

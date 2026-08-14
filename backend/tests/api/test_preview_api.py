@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
-from benchmark_generator.application.api.routers.runs import PREVIEW_TIMEOUT_MS
-from benchmark_generator.application.api.session_store import session_store
+from pairs.application.api.routers.runs import PREVIEW_TIMEOUT_MS
+from pairs.application.api.session_store import session_store
 
 
 def test_preview_returns_rows(client: TestClient, created_run: dict):

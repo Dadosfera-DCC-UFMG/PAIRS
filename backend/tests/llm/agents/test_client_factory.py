@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from benchmark_generator.llm.agents.client_factory import LLMClientFactory
-from benchmark_generator.llm.agents.models import ModelProfile
-from benchmark_generator.llm.providers.openai_service import OpenAIService
+from pairs.llm.agents.client_factory import LLMClientFactory
+from pairs.llm.agents.models import ModelProfile
+from pairs.llm.providers.openai_service import OpenAIService
 
 
 class _FakeResolver:

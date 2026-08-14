@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from benchmark_generator.llm.credentials.environment import EnvironmentCredentialResolver
+from pairs.llm.credentials.environment import EnvironmentCredentialResolver
 
 
 def test_registered_ref_resolves_from_its_env_var(monkeypatch):

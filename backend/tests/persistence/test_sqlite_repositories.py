@@ -13,9 +13,9 @@ from uuid import uuid4
 
 import pytest
 
-from benchmark_generator.domain.models import BenchmarkEntry, CurationStatus, DetailedSQL, Persona
-from benchmark_generator.domain.run import Run, RunSetup, RunStage
-from benchmark_generator.persistence.sqlite import (
+from pairs.domain.models import BenchmarkEntry, CurationStatus, DetailedSQL, Persona
+from pairs.domain.run import Run, RunSetup, RunStage
+from pairs.persistence.sqlite import (
     SQLiteBenchmarkRepository,
     SQLiteDatabase,
     SQLitePersonaRepository,

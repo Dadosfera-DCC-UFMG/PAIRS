@@ -1,6 +1,6 @@
-"""The React frontend runs on a different origin (Vite dev server) than the
-API — without CORS the browser blocks every request. See
-docs/architecture.md for the two-frontend layout."""
+"""The React client runs on a different origin (Vite dev server) than the
+API — without CORS the browser blocks every request. Both it and the legacy
+Streamlit app talk to the same API."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def test_disallowed_origin_gets_no_cors_header(client: TestClient):
 
 
 def test_allowed_origins_reads_comma_separated_env_var(monkeypatch):
-    from benchmark_generator.application.api.app import _allowed_origins
+    from pairs.application.api.app import _allowed_origins
 
     monkeypatch.setenv("ALLOWED_ORIGINS", "http://a.example, http://b.example")
 

@@ -5,8 +5,8 @@ from uuid import uuid4
 
 import pytest
 
-from benchmark_generator.domain.benchmark_manager import BenchmarkManager
-from benchmark_generator.domain.models import BenchmarkEntry, CurationStatus, DetailedSQL
+from pairs.domain.benchmark_manager import BenchmarkManager
+from pairs.domain.models import BenchmarkEntry, CurationStatus, DetailedSQL
 
 
 def _question(**overrides) -> BenchmarkEntry:

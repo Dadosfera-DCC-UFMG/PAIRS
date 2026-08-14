@@ -7,7 +7,7 @@ Gera benchmarks para sistemas *Text-to-SQL*: cria consultas SQL por nível de di
 ## Estrutura
 
 ```
-backend/    API FastAPI + domínio (pacote benchmark_generator, prompts, testes)
+backend/    API FastAPI + domínio (pacote pairs, prompts, testes)
 PAIRS/      Interface React (Vite)
 data/       DDL e documentação dos datasets
 docs/       Esquema OpenAPI e datasets de exemplo

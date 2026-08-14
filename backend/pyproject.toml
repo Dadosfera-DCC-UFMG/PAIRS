@@ -1,14 +1,14 @@
 [tool.poetry]
-name = "benchmarkgenerator"
+name = "pairs"
 version = "2.0.0"
-description = ""
+description = "Persona-Aware Intents for Real-world SQL — geração de benchmarks Text-to-SQL"
 authors = [
     "educcamara <eduardo.camara@icomp.ufam.edu.br>",
     "JaideZrdn <jaide.zardin@icomp.ufam.edu.br>"
 ]
 readme = "README.md"
 packages = [
-    { include = "benchmark_generator" }
+    { include = "pairs" }
 ]
 
 [tool.poetry.dependencies]
@@ -46,6 +46,6 @@ requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.scripts]
-web = "benchmark_generator.application.web.main:main"
-api = "benchmark_generator.application.api.main:main"
-openapi = "benchmark_generator.application.api.export_openapi:main"
+web = "pairs.application.web.main:main"
+api = "pairs.application.api.main:main"
+openapi = "pairs.application.api.export_openapi:main"

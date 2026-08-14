@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import pytest
 
-from benchmark_generator.llm.agents.catalog import AgentCatalog
-from benchmark_generator.llm.agents.configuration import AgentConfiguration
-from benchmark_generator.llm.agents.models import AgentProfile, ModelProfile
-from benchmark_generator.llm.agents.roles import AgentRole
-from benchmark_generator.llm.settings import LLMSettings
+from pairs.llm.agents.catalog import AgentCatalog
+from pairs.llm.agents.configuration import AgentConfiguration
+from pairs.llm.agents.models import AgentProfile, ModelProfile
+from pairs.llm.agents.roles import AgentRole
+from pairs.llm.settings import LLMSettings
 
 
 def test_from_env_assigns_every_role_to_the_same_implicit_profile(monkeypatch):

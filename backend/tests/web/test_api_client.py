@@ -8,7 +8,7 @@ import json as json_module
 import pytest
 import requests
 
-from benchmark_generator.application.web.api_client import APIClient, APIError
+from pairs.application.web.api_client import APIClient, APIError
 
 
 class FakeResponse:

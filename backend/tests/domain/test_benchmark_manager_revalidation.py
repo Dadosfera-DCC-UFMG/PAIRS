@@ -1,12 +1,12 @@
-"""SQL-edit-triggers-revalidation invariant (see docs/architecture.md §6.3):
-editing an entry's SQL must always be re-checked, and curation status must
-always follow the outcome, never keep a stale verdict."""
+"""SQL-edit-triggers-revalidation invariant: editing an entry's SQL must
+always be re-checked, and curation status must always follow the outcome,
+never keep a stale verdict."""
 
 import pytest
 
-from benchmark_generator.domain.benchmark_manager import BenchmarkManager
-from benchmark_generator.domain.exceptions import SQLValidationError
-from benchmark_generator.domain.models import BenchmarkEntry, CurationStatus, ValidationStatus
+from pairs.domain.benchmark_manager import BenchmarkManager
+from pairs.domain.exceptions import SQLValidationError
+from pairs.domain.models import BenchmarkEntry, CurationStatus, ValidationStatus
 from tests.conftest import invalid_result, valid_result
 
 
@@ -119,7 +119,7 @@ class TestRevalidateQuestion:
 
 
 def _sql(**overrides):
-    from benchmark_generator.domain.models import DetailedSQL
+    from pairs.domain.models import DetailedSQL
     fields = dict(sql="SELECT 1", dialect="postgres", description="d",
                   difficulty="simple", tables=[], query_patterns=[])
     fields.update(overrides)

@@ -1,6 +1,6 @@
 from uuid import UUID, uuid4
 
-from benchmark_generator.domain.models import (
+from pairs.domain.models import (
     parse_benchmark_identifier,
     serialize_benchmark_identifier,
 )

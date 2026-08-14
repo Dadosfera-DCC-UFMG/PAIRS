@@ -4,8 +4,8 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-from benchmark_generator.application.api.session_store import session_store
-from benchmark_generator.domain.models import BenchmarkEntry, CurationStatus, DetailedSQL
+from pairs.application.api.session_store import session_store
+from pairs.domain.models import BenchmarkEntry, CurationStatus, DetailedSQL
 from tests.conftest import invalid_result, valid_result
 
 

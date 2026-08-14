@@ -6,8 +6,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from benchmark_generator.application.api import dependencies
-from benchmark_generator.util.paths import package_root, repo_root
+from pairs.application.api import dependencies
+from pairs.util.paths import package_root, repo_root
 
 
 def test_default_output_dir_is_anchored_to_repo_root(monkeypatch):

@@ -13,9 +13,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from benchmark_generator.domain.benchmark_manager import BenchmarkManager
-from benchmark_generator.domain.models import ValidationResult, ValidationStatus
-from benchmark_generator.domain.paraphrase_evaluation_manager import ParaphraseEvaluationManager
+from pairs.domain.benchmark_manager import BenchmarkManager
+from pairs.domain.models import ValidationResult, ValidationStatus
+from pairs.domain.paraphrase_evaluation_manager import ParaphraseEvaluationManager
 
 
 def valid_result(sql: str, final: str | None = None) -> ValidationResult:

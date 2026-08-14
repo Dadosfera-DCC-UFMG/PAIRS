@@ -5,10 +5,10 @@ from __future__ import annotations
 
 import pytest
 
-import benchmark_generator.service.pipeline_service as pipeline_service_module
-from benchmark_generator.domain.models import BenchmarkEntry, Dataset
-from benchmark_generator.domain.run import RunStage
-from benchmark_generator.service import PipelineService
+import pairs.service.pipeline_service as pipeline_service_module
+from pairs.domain.models import BenchmarkEntry, Dataset
+from pairs.domain.run import RunStage
+from pairs.service import PipelineService
 from tests.conftest import FakeConnection
 
 
@@ -140,15 +140,15 @@ class TestExportBenchmark:
 class TestAgentRuntimeWiring:
     """build_manager resolves one LLMService per AgentRole through the
     injected AgentRuntime, instead of sharing a single global instance —
-    the core of the agentic LLM architecture (docs/architecture.md)."""
+    the core of the agentic LLM architecture."""
 
     def test_generators_receive_distinct_services_per_role(self, tmp_path, monkeypatch):
-        import benchmark_generator.llm.agents.client_factory as client_factory_module
-        from benchmark_generator.llm.agents.catalog import AgentCatalog
-        from benchmark_generator.llm.agents.configuration import AgentConfiguration
-        from benchmark_generator.llm.agents.models import AgentProfile, ModelProfile
-        from benchmark_generator.llm.agents.roles import AgentRole
-        from benchmark_generator.llm.agents.runtime import AgentRuntime
+        import pairs.llm.agents.client_factory as client_factory_module
+        from pairs.llm.agents.catalog import AgentCatalog
+        from pairs.llm.agents.configuration import AgentConfiguration
+        from pairs.llm.agents.models import AgentProfile, ModelProfile
+        from pairs.llm.agents.roles import AgentRole
+        from pairs.llm.agents.runtime import AgentRuntime
 
         class _FakeService:
             def __init__(self, model: str):
@@ -195,7 +195,7 @@ class TestAgentRuntimeWiring:
         assert paraphrase_service.generate_response("x") == "response-from-gpt-5-mini"
 
     def test_explicit_llm_service_override_still_wins_over_agent_runtime(self, tmp_path):
-        from benchmark_generator.llm.agents.runtime import AgentRuntime
+        from pairs.llm.agents.runtime import AgentRuntime
 
         sentinel = object()
         service = PipelineService(
@@ -208,11 +208,11 @@ class TestAgentRuntimeWiring:
         assert ctx.manager._paraphrase_generator.llm_service is sentinel
 
     def test_prompts_dir_and_locale_fall_back_to_the_agent_runtime_config(self, tmp_path):
-        from benchmark_generator.llm.agents.catalog import AgentCatalog
-        from benchmark_generator.llm.agents.configuration import AgentConfiguration
-        from benchmark_generator.llm.agents.models import AgentProfile, ModelProfile
-        from benchmark_generator.llm.agents.roles import AgentRole
-        from benchmark_generator.llm.agents.runtime import AgentRuntime
+        from pairs.llm.agents.catalog import AgentCatalog
+        from pairs.llm.agents.configuration import AgentConfiguration
+        from pairs.llm.agents.models import AgentProfile, ModelProfile
+        from pairs.llm.agents.roles import AgentRole
+        from pairs.llm.agents.runtime import AgentRuntime
 
         prompts_root = tmp_path / "custom_prompts"
         (prompts_root / "en_US").mkdir(parents=True)

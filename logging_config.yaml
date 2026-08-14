@@ -25,7 +25,7 @@ handlers:
     class: logging.handlers.WatchedFileHandler
     level: DEBUG
     formatter: detailed
-    filename: /tmp/benchmark_generator.logpipe
+    filename: /tmp/pairs.logpipe
     encoding: utf8
 
   llm_file:

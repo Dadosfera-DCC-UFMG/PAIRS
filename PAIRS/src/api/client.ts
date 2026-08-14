@@ -1,4 +1,4 @@
-// Thin fetch wrapper mirroring benchmark_generator/application/web/api_client.py
+// Thin fetch wrapper mirroring pairs/application/web/api_client.py
 // one method per endpoint, same param shapes. See docs/openapi.json for the
 // authoritative contract.
 

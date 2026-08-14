@@ -12,7 +12,7 @@ services:
       BENCHMARK_OUTPUT_DIR: /app/output
       ALLOWED_ORIGINS: http://localhost:5173
     volumes:
-      - ./backend/benchmark_generator:/app/benchmark_generator
+      - ./backend/pairs:/app/pairs
       - ./backend/prompts:/app/prompts
       - ./data:/app/data
       - ./agents_config.yaml:/app/agents_config.yaml

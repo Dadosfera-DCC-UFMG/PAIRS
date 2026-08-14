@@ -3,8 +3,8 @@ discarded — curation decisions stay auditable."""
 
 from unittest.mock import MagicMock
 
-from benchmark_generator.domain.benchmark_manager import BenchmarkManager
-from benchmark_generator.domain.models import CurationStatus, Dataset, InitialSQL
+from pairs.domain.benchmark_manager import BenchmarkManager
+from pairs.domain.models import CurationStatus, Dataset, InitialSQL
 from tests.conftest import invalid_result, valid_result
 
 
@@ -42,7 +42,7 @@ def test_valid_and_invalid_queries_both_kept_with_status(
 def test_append_false_replaces_existing_queries(
     benchmark_manager: BenchmarkManager, mock_validator: MagicMock
 ):
-    from benchmark_generator.domain.models import DetailedSQL
+    from pairs.domain.models import DetailedSQL
 
     benchmark_manager._sql_queries.append(
         DetailedSQL(sql="OLD", dialect="postgres", description="d", difficulty="simple",
@@ -76,7 +76,7 @@ class TestParaphraseInheritsPersona:
     def test_paraphrase_question_copies_parent_persona(
         self, benchmark_manager: BenchmarkManager, mock_validator: MagicMock
     ):
-        from benchmark_generator.domain.models import BenchmarkEntry, Persona
+        from pairs.domain.models import BenchmarkEntry, Persona
 
         persona = Persona(role="Analyst", description="d")
         original = BenchmarkEntry(
@@ -101,7 +101,7 @@ class TestParaphraseInheritsPersona:
     def test_paraphrase_of_question_without_persona_stays_none(
         self, benchmark_manager: BenchmarkManager, mock_validator: MagicMock
     ):
-        from benchmark_generator.domain.models import BenchmarkEntry
+        from pairs.domain.models import BenchmarkEntry
 
         original = BenchmarkEntry(
             dataset_id="ds", question="q?", difficulty="simple",
